@@ -12,15 +12,12 @@ export DESKTOP=/usr/share/applications/tibia.desktop
 export DEPLOY_QT=0
 export DEPLOY_OPENGL=1
 export DEPLOY_VULKAN=1
+export ANYLINUX_INTERCEPT_EXECVE_PATHS='${XDG_DATA_HOME:-$HOME/.local/share}'
 
 # Deploy dependencies
 quick-sharun ./AppDir/bin/Tibia /usr/lib/libnss3.so /usr/lib/libsmime3.so /usr/lib/libasound.so* /usr/bin/env
 # this app has problems with other locales breaking physics
 echo 'LC_ALL=C.UTF-8' >> ./AppDir/.env
-
-cc -shared -fPIC -O2 -o ./AppDir/lib/execve-sharun-hack.so execve-sharun-hack.c -ldl
-echo 'execve-sharun-hack.so' >> ./AppDir/.preload
-echo 'export ANYLINUX_EXECVE_WRAP_PATHS="$DATADIR"' >> ./AppDir/bin/execve-wrap-path.hook
 
 # Turn AppDir into AppImage
 quick-sharun --make-appimage
